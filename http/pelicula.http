@@ -1,0 +1,72 @@
+### 1. Crear un Director
+POST http://localhost:8080/directores
+Content-Type: application/json
+
+{
+  "nombre": "Christopher Nolan",
+  "nacionalidad": "Británico",
+  "anyoNacimiento": 1970
+}
+> {% client.global.set("directorId", response.body.id); %}
+
+### 2. Crear un Género (Ciencia Ficción)
+POST http://localhost:8080/generos
+Content-Type: application/json
+
+{
+  "nombre": "Ciencia Ficción",
+  "descripcion": "Películas futuristas"
+}
+> {% client.global.set("generoId1", response.body.id); %}
+
+### 3. Crear otro Género (Acción)
+POST http://localhost:8080/generos
+Content-Type: application/json
+
+{
+  "nombre": "Acción",
+  "descripcion": "Películas con mucha adrenalina"
+}
+> {% client.global.set("generoId2", response.body.id); %}
+
+### 4. ENDPOINT ESTRELLA: Crear Película
+POST http://localhost:8080/peliculas/con-generos
+Content-Type: application/json
+
+{
+  "titulo": "Inception",
+  "sinopsis": "Un ladrón que roba secretos corporativos a través del uso de la tecnología de compartir sueños.",
+  "anyoEstreno": 2010,
+  "duracionMinutos": 148,
+  "clasificacion": "PG-13",
+  "directorId": "{{directorId}}",
+  "generoIds": [
+    "{{generoId1}}",
+    "{{generoId2}}"
+  ]
+}
+### 5. Obtener el Director (GET) - Para ver cómo está antes
+GET http://localhost:8080/directores/{{directorId}}
+
+
+### 6. Actualizar el Director (PUT)
+PUT http://localhost:8080/directores/{{directorId}}
+Content-Type: application/json
+
+{
+  "nombre": "Christopher Nolan",
+  "nacionalidad": "Británico-Estadounidense",
+  "anyoNacimiento": 1970
+}
+
+
+### 7. Obtener el Director nuevamente (GET) - Para verificar el cambio
+GET http://localhost:8080/directores/{{directorId}}
+
+
+### 8. Eliminar un Género (DELETE)
+DELETE http://localhost:8080/generos/{{generoId2}}
+
+
+### 9. Eliminar el Director (DELETE)
+DELETE http://localhost:8080/directores/{{directorId}}
